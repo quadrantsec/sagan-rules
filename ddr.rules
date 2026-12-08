@@ -1,6 +1,6 @@
 #Experimental Ruleset
 
-alert any $HOME_NET any -> $HOME_NET any (msg:"[AWS] AWS ConsoleLogin"; program:signin.amazonaws.com; json_content:".eventName","ConsoleLogin"; json_content:".responseElements.ConsoleLogin","Success"; parse_src_ip:1; normalize; classtype:system-event; sid:991001; rev:1; metadata: createdOn 2025_05_09, updatedOn 2025_07_30;)
+alert any $HOME_NET any -> $HOME_NET any (msg:"[AWS] AWS ConsoleLogin"; program:signin.amazonaws.com; json_content:".eventName","ConsoleLogin"; json_content:".responseElements.ConsoleLogin","Success"; parse_src_ip:1; normalize; classtype:system-event; sid:5018018; rev:2; metadata: createdOn 2025_05_09, updatedOn 2026_12_08;)
 
 # [truncated for JSON_MAX_KEY_SIZE=32 engine limit -- legacy engine stores keys clipped to 31 chars, full path never matches] .userIdentity.sessionContext.sessionIssuer.userName -> .userIdentity.sessionContext.se
 alert any $HOME_NET any -> $HOME_NET any (msg:"[AWS] S3 Enumeration (Multiple ListObects Events)"; program:s3.amazonaws.com; json_content:".eventName","ListObjects"; after:track by_username,count 10, seconds 60; json_map:"src_ip",".sourceIPAddress"; json_map:"username",".userIdentity.sessionContext.se"; classtype:user-activity; sid:5017058; rev:1; metadata: createdOn 2025_05_09, updatedOn 2025_07_30;)
