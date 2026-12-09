@@ -190,6 +190,11 @@ rule=: time=%-:word% devname=%-:word% devid=%-:word% logid=%-:word% type=%-:word
 
 rule=: %-:string-to:user=%user="%username:char-to:\x22%%-:rest%
 
+#FortiSandbox malware scan result - jobid captured into username so sid:5017170 can
+#threshold/suppress by job (Legacy only supports track by_src/by_dst/by_username)
+#devid=FSAVM00000000000 logver=25 tzone=-18000 tz=EST date=2026-12-08 time=01:47:05 logid=1015000205 type=malware subtype=malware level=alert jobid=8533454417279086136 scantime=1 subtime=1796712421 ftype="WEBLink" rsrc="Static Scan Engine" emailsndr=sender@example.com emailrcvr=recipient@example.com subject=Example Phishing Subject jstatus=Done rating=High Risk url="https://example.com/malicious"
+rule=: devid=%-:word% logver=%-:word% tzone=%-:word% tz=%-:word% date=%-:word% time=%-:word% logid=%-:word% type=%-:word% subtype=%-:word% level=%-:word% jobid=%username:word% %-:rest%
+
 #*****************************************************************************
 # IMAP
 #*****************************************************************************
