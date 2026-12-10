@@ -749,4 +749,8 @@ alert any any any -> any any (msg:"[WINDOWS-SYSMON] Windows Registry - Restricte
 alert any any any -> any any (msg:"[WINDOWS-SYSMON] Suspicious svchost.exe Binary Running from Non-Standard Directory - Critical"; program:*Sysmon*; event_id:1; pcre:"/Image.*\\svchost\.exe/i"; pcre:"/ Image: (?!.*\\Windows\\System32\\|.*\\Windows\\SysWOW64\\).+ FileVersion.+/i"; classtype:suspicious-traffic; priority:1; sid:5017392; rev:1;)
 
 alert any any any -> any any (msg:"[WINDOWS-SYSMON] Fake SVCHOST Process Detected (svch0st.exe) - Critical"; program:*Sysmon*; event_id:1; pcre:"/Image.*\\svch0st\.exe/i"; classtype:suspicious-traffic; priority:1; sid:5017393; rev:1;)
+
+# Generic Public-folder staging/execution - not tied to any specific CVE/campaign
+alert any $HOME_NET any -> $HOME_NET any (msg:"[EXPERIMENTAL][WINDOWS_SYSMON] Executable-Type File Written to Users\Public"; program:*Sysmon*; event_id:11; content:"\Users\Public\"; pcre:"/\.exe|\.dll|\.scr|\.bat|\.cmd|\.vbs|\.js|\.hta|\.ps1/i"; parse_src_ip:1; threshold:type suppress,track by_src,count 1,seconds 86400; classtype:trojan-activity; sid:5018044; rev:1; metadata:createdOn 2026_12_10, updatedOn 2026_12_10;)
+alert any $HOME_NET any -> $HOME_NET any (msg:"[EXPERIMENTAL][WINDOWS_SYSMON] Process Executed From Users\Public"; program:*Sysmon*; event_id:1; content:"\Users\Public\"; parse_src_ip:1; threshold:type suppress,track by_src,count 1,seconds 3600; classtype:trojan-activity; sid:5018045; rev:1; metadata:createdOn 2026_12_10, updatedOn 2026_12_10;)
 #########
